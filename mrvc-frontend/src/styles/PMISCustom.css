@@ -1,0 +1,11 @@
+.dashboard-page {
+  background-color: #ECEEF0;
+}
+
+.sidebar-toggle svg.lucide {
+  color: #CCD4DE !important;
+}
+
+.sidebar-toggle:hover svg.lucide {
+  color: #08112F !important;
+}

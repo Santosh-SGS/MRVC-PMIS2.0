@@ -1,12 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import {
-  TrendingUp, IndianRupee, FolderOpen, FileText, ArrowUpRight, ArrowDownRight,
-  CalendarDays, Download, CheckCircle2, Clock3, AlertTriangle, ChevronRight,
-  UserCog, Landmark, Activity, BellRing, UserRound, X, Search, ArrowRight,
-  LayoutGrid, Handshake, Users, ChartColumnBig, Compass, Sparkles, ArrowLeft,
-  Settings2, Code2, ShieldCheck, FolderKanban, ReceiptIndianRupee, Wallet, BriefcaseBusiness
+  CalendarDays, CheckCircle2, UserCog, Landmark, Activity, X, Search,
+  ArrowRight, LayoutGrid, Handshake, Users, ChartColumnBig, Settings2, Code2,
+  ShieldCheck, FolderKanban, ReceiptIndianRupee, ArrowLeftRight, Wallet, Receipt
 } from 'lucide-react';
-import { mockProjects, mockBills, mockTransactions, mockBudgetHeads } from '../data/mockData.js';
+import {
+  mockProjects,
+  mockBills,
+  mockTransactions,
+  mockBudgetHeads,
+  mockContracts,
+  mockVendors,
+} from '../data/mockData.js';
+
+const materialIcons = {
+  dashboard: 'dashboard',
+  projects: 'folder',
+  billing: 'receipt',
+  financial: 'account_balance',
+  administration: 'admin_panel_settings',
+  contracts: 'gavel',
+  vendors: 'people',
+  hr: 'person',
+  reports: 'bar_chart',
+};
 
 export const capabilityModules = [
   {
@@ -15,17 +32,17 @@ export const capabilityModules = [
     capabilities: ['Executive KPI summary', 'Project progress overview', 'Bill status analytics', 'Budget utilization trends', 'Recent transactions', 'Alerts & activity feed'],
   },
   {
-    key: 'projects', label: 'Projects', icon: FolderKanban, color: '#0f766e', tint: '#ccfbf1', size: 104,
+    key: 'projects', label: 'Projects & Contracts', icon: FolderKanban, color: '#0f766e', tint: '#ccfbf1', size: 104,
     desc: 'End-to-end management of the project lifecycle from sanction to closure.',
-    capabilities: ['Project master register', 'Work order & milestone tracking', 'Physical progress updates', 'Contractor performance', 'Division-wise portfolio', 'Project closure checklist'],
+    capabilities: ['Projects & Works', 'Contract Position', 'BOQ / eBilling Analytics', 'Contractor Performance', 'Variation Orders'],
   },
   {
-    key: 'billing', label: 'E-Billing', icon: ReceiptIndianRupee, color: '#ea580c', tint: '#ffedd5', size: 88,
+    key: 'billing', label: 'Bills & Verification', icon: ReceiptIndianRupee, color: '#ea580c', tint: '#ffedd5', size: 88,
     desc: 'Digital contractor bill submission, verification and payment processing.',
-    capabilities: ['Bill submission portal', 'RA bill verification', 'Multi-level approval workflow', 'Payment status tracking', 'Bill history & audit trail', 'Tax and deduction details'],
+    capabilities: ['Bill Register', 'All Bills', 'GST Invoice', 'Pending Approvals'],
   },
   {
-    key: 'financial', label: 'Financial', icon: Landmark, color: '#059669', tint: '#d1fae5', size: 88,
+    key: 'financial', label: 'Budget & Analysis', icon: Landmark, color: '#059669', tint: '#d1fae5', size: 88,
     desc: 'Budget heads, vouchers and complete financial control for every project.',
     capabilities: ['Budget head master', 'Sanction & utilization tracking', 'Voucher management', 'Receipts & payments', 'Ledger views', 'Financial year closing'],
   },
@@ -40,7 +57,7 @@ export const capabilityModules = [
     capabilities: ['Vendor registration', 'Document verification', 'Vendor rating & scoring', 'Order history', 'Blacklist management', 'Contact directory'],
   },
   {
-    key: 'hr', label: 'HR', icon: UserCog, color: '#0891b2', tint: '#cffafe', size: 104,
+    key: 'hr', label: 'Payroll And Accounting', icon: UserCog, color: '#0891b2', tint: '#cffafe', size: 104,
     desc: 'Employee master, attendance, leave and role-based access information.',
     capabilities: ['Employee directory', 'Department master', 'Leave applications', 'Attendance register', 'Payroll inputs', 'Role & access mapping'],
   },
@@ -48,6 +65,31 @@ export const capabilityModules = [
     key: 'reports', label: 'Reports', icon: ChartColumnBig, color: '#ca8a04', tint: '#fef3c7', size: 104,
     desc: 'MIS reports and analytical views for informed decision making.',
     capabilities: ['Project MIS reports', 'Financial statements', 'Billing summaries', 'Export to Excel / PDF', 'Scheduled reports', 'Custom report builder'],
+  },
+  {
+    key: 'administration', label: 'Administration', icon: ShieldCheck, color: '#475569', tint: '#e2e8f0', size: 104,
+    desc: 'User access, role assignments and system administration controls.',
+    capabilities: ['Control Room'],
+  },
+  {
+    key: 'transactions', label: 'Transactions & Payments', icon: ArrowLeftRight, color: '#0284c7', tint: '#e0f2fe', size: 88,
+    desc: 'Track payment and receipt ledger entries across projects and accounts.',
+    capabilities: ['Payment & Receipt Ledger'],
+  },
+  {
+    key: 'advances', label: 'Advances & Imprest', icon: Wallet, color: '#d97706', tint: '#fef3c7', size: 88,
+    desc: 'Manage staff advances, imprest accounts and settlement registers.',
+    capabilities: ['Advances & Imprest Register'],
+  },
+  {
+    key: 'accounting', label: 'Accounting & Ledger', icon: Landmark, color: '#0d9488', tint: '#ccfbf1', size: 88,
+    desc: 'Maintain chart of accounts, journal entries and general ledger balances.',
+    capabilities: ['General Ledger'],
+  },
+  {
+    key: 'ebilling', label: 'E-Billing', icon: ReceiptIndianRupee, color: '#0ea5e9', tint: '#e0f2fe', size: 88,
+    desc: 'Electronic contractor billing, RA bill submission and analytics.',
+    capabilities: ['Bill submission portal', 'RA bill verification', 'Multi-level approval workflow', 'Payment status tracking', 'Bill history & audit trail', 'Tax and deduction details'],
   },
 ];
 
@@ -153,27 +195,56 @@ const flatIcons = {
       <rect x="17" y="3" width="4" height="18" rx="1" />
     </>
   ),
+  administration: (
+    <>
+      <path d="M12 2 4 5v6c0 5.2 3.4 9.9 8 11 4.6-1.1 8-5.8 8-11V5l-8-3Z" />
+      <circle cx="12" cy="11" r="2.5" />
+      <path d="M12 13.5V17" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+    </>
+  ),
+  transactions: (
+    <>
+      <path d="M7 7h11l-3-3m3 3-3 3M17 17H6l3 3m-3-3 3-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  advances: (
+    <>
+      <path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z" />
+      <rect x="14" y="10" width="6" height="4" rx="1" fill="#fff" />
+      <circle cx="16.5" cy="12" r="1" />
+    </>
+  ),
+  accounting: (
+    <>
+      <path d="M3 9 12 4l9 5H3Z" />
+      <rect x="5" y="10" width="2.5" height="7" />
+      <rect x="10.75" y="10" width="2.5" height="7" />
+      <rect x="16.5" y="10" width="2.5" height="7" />
+      <rect x="3" y="18" width="18" height="2.2" rx="1" />
+    </>
+  ),
+  ebilling: (
+    <>
+      <path d="M6 2h9l4 4v16H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 2v3h3" />
+      <path d="M9 12h6M9 15.5h4" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+    </>
+  ),
 };
 
 function FlatIcon({ name, color, size = 26 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill={color} aria-hidden="true">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill={color}
+      style={{ color }}
+      aria-hidden="true"
+    >
       {flatIcons[name]}
     </svg>
   );
 }
-
-const statusColors = {
-  Draft: '#cbd5e1',
-  Submitted: '#60a5fa',
-  'Under Verification': '#fbbf24',
-  Approved: '#4ade80',
-  Paid: '#16a34a',
-  'On Hold': '#fb923c',
-};
-
-const trendValues = [];
-const trendMonths = [];
 
 function currentUser() {
   try {
@@ -182,80 +253,6 @@ function currentUser() {
   } catch {
     return null;
   }
-}
-
-function TrendChart() {
-  if (!trendValues.length) {
-    return <p className="text-sm text-gray-500">No trend data available.</p>;
-  }
-  const max = Math.max(...trendValues, 1);
-  const points = trendValues.map((v, i) => ({
-    x: 20 + i * (560 / (trendValues.length - 1)),
-    y: 132 - (v / max) * 96,
-  }));
-  const line = points.map((p, i) => `${i ? 'L' : 'M'} ${p.x} ${p.y}`).join(' ');
-  const area = `${line} L ${points[points.length - 1].x} 140 L ${points[0].x} 140 Z`;
-
-  return (
-    <div className="mt-2">
-      <svg viewBox="0 0 600 150" preserveAspectRatio="none" className="w-full h-32 overflow-visible">
-        <defs>
-          <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        {[35, 70, 105, 140].map((y) => (
-          <line key={y} x1="20" y1={y} x2="580" y2={y} stroke="#eef2f7" strokeWidth="1" />
-        ))}
-        <path d={area} fill="url(#trendFill)" />
-        <path d={line} fill="none" stroke="#2563eb" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        {points.map((p, i) => (
-          <circle key={i} cx={p.x} cy={p.y} r="3.5" fill="#ffffff" stroke="#2563eb" strokeWidth="2.5" />
-        ))}
-      </svg>
-      <div className="flex justify-between px-2 text-[11px] text-gray-400 mt-1">
-        {trendMonths.map((m) => <span key={m}>{m}</span>)}
-      </div>
-    </div>
-  );
-}
-
-function BillDonut({ counts, total }) {
-  let offset = 0;
-  const gradient = Object.keys(statusColors)
-    .filter((label) => counts[label] > 0)
-    .map((label) => {
-      const pct = (counts[label] / total) * 100;
-      const segment = `${statusColors[label]} ${offset}% ${offset + pct}%`;
-      offset += pct;
-      return segment;
-    })
-    .join(', ');
-
-  return (
-    <div className="flex items-center gap-4">
-      <div className="relative w-28 h-28 flex-shrink-0">
-        <div
-          className="w-full h-full rounded-full"
-          style={{ background: gradient ? `conic-gradient(${gradient})` : '#e2e8f0' }}
-        />
-        <div className="absolute inset-[19%] bg-white rounded-full flex flex-col items-center justify-center shadow-inner">
-          <span className="text-xl font-bold text-gray-800">{total}</span>
-          <span className="text-[10px] text-gray-400 font-medium">Bills</span>
-        </div>
-      </div>
-      <div className="flex-1 space-y-1">
-        {Object.keys(statusColors).map((label) => (
-          <div key={label} className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: statusColors[label] }} />
-            <span className="text-[11px] text-gray-600 flex-1 truncate">{label}</span>
-            <span className="text-[11px] font-bold text-gray-700">{counts[label] || 0}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
 }
 
 function CapabilityMap({ onNavigate, minimal = false, resetToken = 0 }) {
@@ -369,7 +366,7 @@ function CapabilityMap({ onNavigate, minimal = false, resetToken = 0 }) {
             <selected.icon size={26} />
           </div>
           <span className="badge-blue">{selected.capabilities.length} capabilities</span>
-          <h2 className="text-xl font-bold text-gray-800 mt-3">{selected.label}</h2>
+          <h2 className="text-xl font-bold text-[#212121] mt-3">{selected.label}</h2>
           <p className="text-sm text-gray-500 mt-1 leading-relaxed">{selected.desc}</p>
           <div className="mt-5 border-t border-gray-100 pt-4">
             <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-3">Individual capabilities</p>
@@ -403,7 +400,7 @@ function CapabilityMap({ onNavigate, minimal = false, resetToken = 0 }) {
             <X size={18} />
           </button>
           <span className="text-xs font-black" style={{ color: selectedCategory.color }}>{selectedCategory.number} · Delivery Stream</span>
-          <h2 className="text-xl font-bold text-gray-800 mt-2">{selectedCategory.name}</h2>
+          <h2 className="text-xl font-bold text-[#212121] mt-2">{selectedCategory.name}</h2>
           <p className="text-sm text-gray-500 mt-1 leading-relaxed">{selectedCategory.desc}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {selectedCategory.modules.map((key) => {
@@ -439,43 +436,11 @@ function CapabilityMap({ onNavigate, minimal = false, resetToken = 0 }) {
 function Overview() {
   const user = currentUser();
   const displayName = user?.name || 'User';
-  const projects = mockProjects;
-  const bills = mockBills;
-  const transactions = mockTransactions;
-  const budgetHeads = mockBudgetHeads;
-
-  const totalBudget = projects.reduce((s, p) => s + p.budget, 0);
-  const totalSpent = projects.reduce((s, p) => s + p.spent, 0);
-  const activeProjects = projects.filter((p) => p.status === 'Active').length;
-  const pendingBills = bills.filter((b) => ['Submitted', 'Under Verification', 'Draft'].includes(b.status)).length;
-  const totalPayable = bills.filter((b) => b.status === 'Approved').reduce((s, b) => s + (b.payableAmount || 0), 0);
-  const sanctioned = budgetHeads.reduce((s, b) => s + b.sanctionedAmount, 0);
-  const utilized = budgetHeads.reduce((s, b) => s + b.utilizedAmount, 0);
-  const budgetPct = totalBudget ? (totalSpent / totalBudget) * 100 : 0;
-  const utilPct = sanctioned ? (utilized / sanctioned) * 100 : 0;
-
-  const billCounts = {};
-  bills.forEach((b) => { billCounts[b.status] = (billCounts[b.status] || 0) + 1; });
-
-  const kpis = [
-    { title: 'Active Projects', value: activeProjects, sub: `${projects.length} projects in portfolio`, icon: <FolderOpen size={20} />, tone: 'blue', trend: '+8.2%', up: true },
-    { title: 'Total Budget', value: `₹${totalBudget.toFixed(0)} L`, sub: `Spent ₹${totalSpent.toFixed(0)} L · ${budgetPct.toFixed(1)}%`, icon: <IndianRupee size={20} />, tone: 'green', trend: '+2.4%', up: true },
-    { title: 'Pending Bills', value: pendingBills, sub: `Payable ₹${(totalPayable / 100000).toFixed(2)} L`, icon: <FileText size={20} />, tone: 'orange', trend: '-3.1%', up: false },
-    { title: 'Budget Utilization', value: `${utilPct.toFixed(1)}%`, sub: `₹${utilized.toFixed(0)} L / ₹${sanctioned.toFixed(0)} L`, icon: <TrendingUp size={20} />, tone: 'purple', trend: '+5.6%', up: true },
-  ];
-
-  const toneClasses = {
-    blue: 'bg-blue-50 text-blue-600',
-    green: 'bg-emerald-50 text-emerald-600',
-    orange: 'bg-orange-50 text-orange-500',
-    purple: 'bg-violet-50 text-violet-600',
-  };
-
   const dateLabel = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
     <>
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#084192] via-[#0b56ae] to-[#1d7bd6] text-white shadow-lg p-4 md:p-5">
+      <div className="relative overflow-hidden rounded-2xl bg-[#08112F] text-white shadow-lg p-4 md:p-5">
         <div className="absolute -right-16 -top-24 w-72 h-72 rounded-full bg-white/5" />
         <div className="absolute right-24 -bottom-28 w-56 h-56 rounded-full bg-white/5" />
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -493,175 +458,195 @@ function Overview() {
             <span className="inline-flex items-center gap-2 bg-white/12 border border-white/20 rounded-lg px-3 py-1.5 text-xs font-medium">
               <CalendarDays size={14} /> {dateLabel}
             </span>
-            <button className="inline-flex items-center gap-2 bg-white text-[#084192] rounded-lg px-3 py-1.5 text-xs font-bold hover:bg-blue-50 transition-colors">
-              <Download size={14} /> Export Report
-            </button>
           </div>
         </div>
       </div>
 
-      <div className="py-2">
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          {kpis.map((k, i) => (
-            <div key={i} className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 hover:shadow-md transition-shadow">
-              <div className="flex items-start justify-between">
-                <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${toneClasses[k.tone]}`}>{k.icon}</div>
-                <span className={`inline-flex items-center gap-0.5 text-[11px] font-bold px-2 py-0.5 rounded-full ${k.up ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-500'}`}>
-                  {k.up ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}{k.trend}
-                </span>
-              </div>
-              <p className="text-xl font-bold text-gray-800 mt-3">{k.value}</p>
-              <p className="text-[13px] font-semibold text-gray-700 mt-0.5">{k.title}</p>
-              <p className="text-[11px] text-gray-400 mt-0.5">{k.sub}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-5 mt-2">
-        <div className="xl:col-span-2 space-y-5">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between gap-3">
-              <div>
-                <h2 className="font-bold text-gray-800">Project Progress Overview</h2>
-                <p className="text-xs text-gray-500 mt-0.5">Physical and financial progress of ongoing works</p>
-              </div>
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#084192] border border-blue-100">Current FY</span>
-            </div>
-            <div className="p-4 space-y-3.5">
-              {projects.length === 0 && <p className="text-sm text-gray-500">No projects available.</p>}
-              {projects.map((p) => (
-                <div key={p.id} className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-3 text-sm">
-                    <span className="font-semibold text-gray-700 truncate">{p.name}</span>
-                    <div className="flex items-center gap-3 flex-shrink-0">
-                      <span className="text-xs text-gray-400">₹{p.spent}L / ₹{p.budget}L</span>
-                      <span className={`text-xs font-bold ${p.status === 'On Hold' ? 'text-orange-500' : p.progress >= 80 ? 'text-emerald-600' : 'text-blue-600'}`}>{p.progress}%</span>
-                    </div>
-                  </div>
-                  <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
-                    <div
-                      className={`h-2 rounded-full ${p.status === 'On Hold' ? 'bg-orange-400' : p.progress >= 80 ? 'bg-emerald-500' : 'bg-blue-500'}`}
-                      style={{ width: `${p.progress}%` }}
-                    />
-                  </div>
-                  <p className="text-[11px] text-gray-400">{p.contractor} · {p.division}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between gap-3">
-              <div>
-                <h2 className="font-bold text-gray-800">Budget &amp; Expenditure Trend</h2>
-                <p className="text-xs text-gray-500 mt-0.5">Monthly utilization across the financial year</p>
-              </div>
-              <div className="flex items-center gap-4 text-[11px] text-gray-500">
-                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#084192]" /> Utilization</span>
-                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-blue-400" /> Trend</span>
-              </div>
-            </div>
-            <div className="p-4">
-              <TrendChart />
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-5">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between gap-3">
-              <h2 className="font-bold text-gray-800">Bill Status</h2>
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#084192] border border-blue-100">{bills.length} total</span>
-            </div>
-            <div className="p-4">
-              <BillDonut counts={billCounts} total={bills.length || 1} />
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-100">
-              <h2 className="font-bold text-gray-800">Quick Actions</h2>
-            </div>
-            <div className="p-4 pt-3 space-y-1.5">
-              {[
-                { label: 'View My Profile', icon: <UserRound size={15} /> },
-                { label: 'Assigned Tasks', icon: <CheckCircle2 size={15} /> },
-                { label: 'Pending Approvals', icon: <Clock3 size={15} /> },
-                { label: 'HR & Attendance', icon: <BriefcaseBusiness size={15} /> },
-              ].map((a) => (
-                <button key={a.label} className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg border border-gray-100 hover:border-blue-200 hover:bg-blue-50/50 text-left transition-colors">
-                  <span className="w-7 h-7 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center">{a.icon}</span>
-                  <span className="flex-1 text-xs font-semibold text-gray-700">{a.label}</span>
-                  <ChevronRight size={14} className="text-gray-300" />
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between gap-3">
-              <h2 className="font-bold text-gray-800">Alerts &amp; Activity</h2>
-              <BellRing size={15} className="text-gray-400" />
-            </div>
-            <div className="p-4 pt-3 space-y-3">
-              <p className="text-sm text-gray-500">No alerts or recent activity.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 mt-4 overflow-hidden">
-        <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between gap-3">
-          <div>
-            <h2 className="font-bold text-gray-800">Recent Financial Transactions</h2>
-            <p className="text-xs text-gray-500 mt-0.5">Latest entries across all budget heads</p>
-          </div>
-          <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#084192] border border-blue-100">Last 5</span>
-        </div>
-        <div className="overflow-x-auto p-4 pt-3">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-gray-100">
-                {['Date', 'Voucher No.', 'Description', 'Type', 'Debit (₹)', 'Credit (₹)'].map((h) => (
-                  <th key={h} className="table-th">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {transactions.length === 0 && (
-                <tr><td colSpan="6" className="table-td text-center text-gray-500">No transactions available.</td></tr>
-              )}
-              {transactions.slice(0, 5).map((tx) => (
-                <tr key={tx.id} className="table-tr">
-                  <td className="table-td text-gray-500 whitespace-nowrap">{tx.date}</td>
-                  <td className="table-td font-mono text-xs text-blue-600">{tx.voucherNo}</td>
-                  <td className="table-td max-w-xs truncate">{tx.description}</td>
-                  <td className="table-td">
-                    <span className={tx.type === 'Payment' ? 'badge-red' : tx.type === 'Receipt' ? 'badge-green' : 'badge-blue'}>{tx.type}</span>
-                  </td>
-                  <td className="table-td text-right font-mono text-red-600">{tx.debit > 0 ? tx.debit.toLocaleString('en-IN') : '—'}</td>
-                  <td className="table-td text-right font-mono text-green-600">{tx.credit > 0 ? tx.credit.toLocaleString('en-IN') : '—'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
     </>
   );
 }
 
-export default function Dashboard({ minimal = false }) {
+export default function Dashboard({ onNavigate, minimal = false }) {
+  const activeProjects = mockProjects.filter((p) => p.status === 'Active').length;
+  const pendingBills = mockBills.filter((b) => b.status === 'Pending' || b.status === 'Submitted').length;
+
+  const kpis = [
+    {
+      label: 'Total Projects',
+      value: mockProjects.length,
+      sub: `${activeProjects} active`,
+      icon: FolderKanban,
+      route: 'projects',
+    },
+    {
+      label: 'Contracts',
+      value: mockContracts.length,
+      sub: 'Agreements & variation orders',
+      icon: Handshake,
+      route: 'contracts',
+    },
+    {
+      label: 'Bills & Verification',
+      value: mockBills.length,
+      sub: `${pendingBills} pending approval`,
+      icon: ReceiptIndianRupee,
+      route: 'billing',
+    },
+    {
+      label: 'Budget Heads',
+      value: mockBudgetHeads.length,
+      sub: `${mockVendors.length} registered vendors`,
+      icon: Landmark,
+      route: 'financial',
+    },
+  ];
+
+  const pendingActions = [
+    { label: 'RA Bill Verification', desc: 'Review contractor RA bills awaiting check', route: 'billing', badge: `${pendingBills} pending` },
+    { label: 'GST Invoice Approvals', desc: 'Invoices queued for multi-level sign-off', route: 'billing', badge: 'Review' },
+    { label: 'Variation Orders', desc: 'Contract scope & variation requests', route: 'projects', badge: 'Track' },
+    { label: 'Advances & Imprest Register', desc: 'Unsettled staff & site imprest accounts', route: 'advances', badge: 'Open' },
+  ];
+
+  const ledgerLinks = [
+    { label: 'Payment & Receipt Ledger', desc: 'Daily cash, bank & voucher postings', icon: ArrowLeftRight, route: 'transactions' },
+    { label: 'Advances & Imprest', desc: 'Imprest advances & settlement tracking', icon: Wallet, route: 'advances' },
+    { label: 'General Ledger', desc: 'Chart of accounts & trial balances', icon: Landmark, route: 'accounting' },
+    { label: 'E-Billing Portal', desc: 'Online bill submission & tax deductions', icon: Receipt, route: 'ebilling' },
+  ];
+
   return (
-    <div className={minimal ? 'p-4 min-h-full bg-[#eeeeee]' : 'p-4 md:p-5 space-y-10 min-h-full bg-[#eeeeee]'}>
-      {!minimal && (
-        <div>
-          <h1 className="text-xl font-bold text-gray-800">Dashboard</h1>
-          <p className="text-xs text-gray-500 mt-0.5">Overview of projects, billing and finances</p>
-        </div>
-      )}
+    <div className={minimal ? 'dashboard-page p-4 space-y-5 min-h-full' : 'dashboard-page p-4 md:p-5 space-y-6 min-h-full'}>
       <Overview />
+
+      {/* KPI Summary Row */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {kpis.map((kpi) => {
+          const Icon = kpi.icon;
+          return (
+            <button
+              key={kpi.label}
+              onClick={() => onNavigate?.(kpi.route)}
+              className="group bg-white rounded-xl p-4 border border-gray-100 shadow-sm hover:shadow-md transition-all text-left flex items-center justify-between gap-3"
+            >
+              <div>
+                <p className="text-xs font-medium text-gray-500">{kpi.label}</p>
+                <p className="text-2xl font-bold text-gray-900 mt-1">{kpi.value}</p>
+                <p className="text-[11px] text-gray-400 mt-0.5">{kpi.sub}</p>
+              </div>
+              <span className="w-11 h-11 flex items-center justify-center flex-shrink-0 text-[#323954] group-hover:text-[#08112F] transition-colors">
+                <Icon size={28} />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Middle 2-Column Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-sm font-bold text-[#212121]">Pending Actions & Approvals</h3>
+              <p className="text-xs text-gray-500">Items requiring verification or review</p>
+            </div>
+            <Activity size={18} className="text-blue-600" />
+          </div>
+          <div className="space-y-2.5">
+            {pendingActions.map((item) => (
+              <button
+                key={item.label}
+                onClick={() => onNavigate?.(item.route)}
+                className="w-full flex items-center justify-between gap-3 p-3 rounded-lg border border-gray-100 hover:border-blue-200 hover:bg-blue-50/40 transition-colors text-left"
+              >
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-[#212121]">{item.label}</p>
+                  <p className="text-[11px] text-gray-500 truncate">{item.desc}</p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#084192] bg-blue-50 px-2.5 py-1 rounded-full flex-shrink-0">
+                  {item.badge}
+                  <ArrowRight size={12} />
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-sm font-bold text-[#212121]">Finance & Ledger Snapshot</h3>
+              <p className="text-xs text-gray-500">Quick access to ledgers, advances and e-billing</p>
+            </div>
+            <CheckCircle2 size={18} className="text-emerald-600" />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {ledgerLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.label}
+                  onClick={() => onNavigate?.(item.route)}
+                  className="group p-3.5 rounded-xl border border-gray-100 hover:border-gray-300 hover:bg-gray-50 transition-colors text-left flex flex-col gap-2"
+                >
+                  <span className="w-9 h-9 flex items-center justify-center text-[#323954] group-hover:text-[#08112F] transition-colors">
+                    <Icon size={26} />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold text-[#212121]">{item.label}</p>
+                    <p className="text-[11px] text-gray-500 mt-0.5">{item.desc}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Recent Activity */}
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+        <div className="flex items-center justify-between mb-3">
+          <div>
+            <h3 className="text-sm font-bold text-[#212121]">Recent Transactions</h3>
+            <p className="text-xs text-gray-500">Latest payment and receipt entries</p>
+          </div>
+          <button
+            onClick={() => onNavigate?.('transactions')}
+            className="text-xs font-semibold text-[#084192] hover:underline inline-flex items-center gap-1"
+          >
+            View Ledger <ArrowRight size={13} />
+          </button>
+        </div>
+
+        {mockTransactions.length === 0 ? (
+          <div className="py-8 text-center text-xs text-gray-400 border border-dashed border-gray-200 rounded-lg">
+            No recent transactions recorded yet.
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs text-left">
+              <thead>
+                <tr className="bg-gray-50 text-gray-600">
+                  <th className="px-3 py-2 font-semibold">Reference</th>
+                  <th className="px-3 py-2 font-semibold">Description</th>
+                  <th className="px-3 py-2 font-semibold">Type</th>
+                  <th className="px-3 py-2 font-semibold text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mockTransactions.slice(0, 5).map((tx, idx) => (
+                  <tr key={tx.id || idx} className="border-t border-gray-100">
+                    <td className="px-3 py-2 font-medium text-[#212121]">{tx.ref || tx.id || '-'}</td>
+                    <td className="px-3 py-2 text-gray-600">{tx.description || '-'}</td>
+                    <td className="px-3 py-2 text-gray-600">{tx.type || '-'}</td>
+                    <td className="px-3 py-2 text-right font-semibold text-[#212121]">{tx.amount ?? '-'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

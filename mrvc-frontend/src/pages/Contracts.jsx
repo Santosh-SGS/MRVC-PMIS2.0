@@ -15,7 +15,7 @@ export default function Contracts() {
     <div className="p-6 space-y-5">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          {l:'Total Contracts', v:mockContracts.length, bg:'bg-white', tc:'text-gray-800', icon:FileSignature},
+          {l:'Total Contracts', v:mockContracts.length, bg:'bg-white', tc:'text-[#212121]', icon:FileSignature},
           {l:'Active',          v:mockContracts.filter(c=>c.status==='Active').length, bg:'bg-white', tc:'text-green-700', icon:FileSignature},
           {l:'Completed',       v:mockContracts.filter(c=>c.status==='Completed').length, bg:'bg-white', tc:'text-blue-700', icon:FileSignature},
           {l:'Total Value (₹L)', v:mockContracts.reduce((s,c)=>s+c.contractValue,0).toLocaleString('en-IN'), bg:'bg-white', tc:'text-purple-700', icon:FileSignature},
@@ -33,7 +33,7 @@ export default function Contracts() {
       <div className="flex gap-2 flex-wrap">
         {statuses.map(s=>(
           <button key={s} onClick={()=>setFilter(s)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${filter===s?'bg-blue-600 text-white':'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${filter===s?'bg-[#323954] hover:bg-[#08112F] text-white':'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
             {s}
           </button>
         ))}

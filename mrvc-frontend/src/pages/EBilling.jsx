@@ -37,7 +37,7 @@ export default function EBilling() {
       {/* Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          {l:'Total Bills',      v:mockBills.length,                                                                      bg:'bg-white', tc:'text-gray-800', icon:FileText},
+          {l:'Total Bills',      v:mockBills.length,                                                                      bg:'bg-white', tc:'text-[#212121]', icon:FileText},
           {l:'Pending Action',   v:mockBills.filter(b=>['Submitted','Under Verification'].includes(b.status)).length,    bg:'bg-white', tc:'text-orange-600', icon:FileText},
           {l:'Approved',         v:mockBills.filter(b=>b.status==='Approved').length,                                    bg:'bg-white', tc:'text-green-700', icon:FileText},
           {l:'Paid',             v:mockBills.filter(b=>b.status==='Paid').length,                                        bg:'bg-white', tc:'text-blue-700', icon:FileText},
@@ -57,7 +57,7 @@ export default function EBilling() {
         <div className="flex gap-2 flex-wrap">
           {statuses.map(s=>(
             <button key={s} onClick={()=>setFilter(s)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${filter===s?'bg-blue-600 text-white':'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${filter===s?'bg-[#323954] hover:bg-[#08112F] text-white':'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
               {s}
             </button>
           ))}
@@ -112,7 +112,7 @@ export default function EBilling() {
             <tfoot className="bg-gray-50 border-t border-gray-200">
               <tr>
                 <td colSpan={6} className="table-td font-semibold text-gray-700">Total ({filtered.length} bills)</td>
-                <td className="table-td text-right font-bold text-gray-800">₹{totalGross.toLocaleString('en-IN')}</td>
+                <td className="table-td text-right font-bold text-[#212121]">₹{totalGross.toLocaleString('en-IN')}</td>
                 <td className="table-td text-right font-bold text-green-700">₹{totalPayable.toLocaleString('en-IN')}</td>
                 <td colSpan={2}/>
               </tr>
@@ -130,7 +130,7 @@ export default function EBilling() {
               <div className="flex items-start justify-between">
                 <div>
                   <p className="text-xs text-gray-500 font-mono">{selected.billNo}</p>
-                  <h2 className="text-xl font-bold text-gray-800 mt-0.5">{selected.projectName}</h2>
+                  <h2 className="text-xl font-bold text-[#212121] mt-0.5">{selected.projectName}</h2>
                   <p className="text-sm text-gray-500">{selected.contractorName}</p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -150,7 +150,7 @@ export default function EBilling() {
                 ].map(f=>(
                   <div key={f.l} className="bg-gray-50 rounded-lg p-3">
                     <p className="text-xs text-gray-500">{f.l}</p>
-                    <p className="text-sm font-semibold text-gray-800 mt-0.5">{f.v}</p>
+                    <p className="text-sm font-semibold text-[#212121] mt-0.5">{f.v}</p>
                   </div>
                 ))}
               </div>
@@ -162,7 +162,7 @@ export default function EBilling() {
                   {[
                     {l:'Gross Amount',        v:selected.grossAmount,  cls:'font-semibold'},
                     {l:'Less: Deductions',     v:-selected.deductions,  cls:'text-red-600'},
-                    {l:'Net Amount',           v:selected.netAmount,    cls:'font-bold text-gray-800'},
+                    {l:'Net Amount',           v:selected.netAmount,    cls:'font-bold text-[#212121]'},
                     {l:'Add: GST (18%)',        v:selected.gst,          cls:'text-gray-600'},
                     {l:'Less: TDS (5%)',        v:-selected.tds,         cls:'text-red-600'},
                     {l:'Less: Retention (5%)', v:-selected.retention,   cls:'text-red-600'},

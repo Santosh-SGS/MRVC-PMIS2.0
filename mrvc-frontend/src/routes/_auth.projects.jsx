@@ -4,7 +4,7 @@ import Projects from '../pages/Projects.jsx';
 export const handle = {
   sidebarKey: 'projects',
   topbar: {
-    title: 'Projects',
+    title: 'Projects & Contracts',
     subtitle: 'Project portfolio and progress tracking',
   },
   moduleIntro: {
@@ -12,12 +12,11 @@ export const handle = {
     icon: FolderKanban,
     color: '#0f766e',
     capabilities: [
-      'Project master register',
-      'Work order & milestone tracking',
-      'Physical progress updates',
-      'Contractor performance',
-      'Division-wise portfolio',
-      'Project closure checklist',
+      'Projects & Works',
+      'Contract Position',
+      'BOQ / eBilling Analytics',
+      'Contractor Performance',
+      'Variation Orders',
     ],
   },
 };

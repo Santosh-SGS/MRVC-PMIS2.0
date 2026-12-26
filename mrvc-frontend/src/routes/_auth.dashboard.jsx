@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router';
 import Dashboard from '../pages/Dashboard.jsx';
 
 export const handle = {
@@ -9,5 +10,6 @@ export const handle = {
 };
 
 export default function DashboardRoute() {
-  return <Dashboard minimal />;
+  const navigate = useNavigate();
+  return <Dashboard minimal onNavigate={(key) => navigate(key === 'dashboard' ? '/' : `/${key}`)} />;
 }

@@ -7,6 +7,11 @@ export const ALL_MODULES = [
   'vendors',
   'hr',
   'reports',
+  'administration',
+  'transactions',
+  'advances',
+  'accounting',
+  'ebilling',
 ];
 
 export const USERS = [
@@ -23,7 +28,7 @@ export const USERS = [
     password: 'finance123',
     name: 'finance_user',
     role: 'Finance',
-    modules: ['dashboard', 'projects', 'billing', 'financial', 'reports'],
+    modules: ['dashboard', 'projects', 'billing', 'financial', 'transactions', 'advances', 'accounting', 'ebilling', 'reports'],
   },
   {
     username: 'hr_user',

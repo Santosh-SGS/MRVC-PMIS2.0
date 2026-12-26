@@ -25,7 +25,7 @@ export default function HR() {
     <div className="p-6 space-y-5">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { l: 'Total Employees', v: mockEmployees.length, bg: 'bg-white', tc: 'text-gray-800', icon: BriefcaseBusiness },
+          { l: 'Total Employees', v: mockEmployees.length, bg: 'bg-white', tc: 'text-[#212121]', icon: BriefcaseBusiness },
           { l: 'Active', v: mockEmployees.filter((e) => e.status === 'Active').length, bg: 'bg-white', tc: 'text-green-700', icon: BriefcaseBusiness },
           { l: 'On Leave', v: mockEmployees.filter((e) => e.status === 'On Leave').length, bg: 'bg-white', tc: 'text-yellow-700', icon: BriefcaseBusiness },
           { l: 'Departments', v: departments.length - 1, bg: 'bg-white', tc: 'text-blue-700', icon: BriefcaseBusiness },
@@ -48,7 +48,7 @@ export default function HR() {
               onClick={() => setDepartment(d)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 department === d
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-[#323954] hover:bg-[#08112F] text-white'
                   : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
               }`}
             >
@@ -83,7 +83,7 @@ export default function HR() {
                 </div>
                 <div>
                   <p className="flex items-center gap-1.5 text-xs font-mono text-blue-600 font-semibold"><BriefcaseBusiness size={13}/>{e.empCode}</p>
-                  <h3 className="font-semibold text-gray-800 leading-snug">{e.name}</h3>
+                  <h3 className="font-semibold text-[#212121] leading-snug">{e.name}</h3>
                   <p className="text-xs text-gray-500">{e.designation}</p>
                 </div>
               </div>

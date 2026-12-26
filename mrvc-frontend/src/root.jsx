@@ -1,5 +1,6 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
-import './index.css';
+import './styles/index.css';
+import './styles/PMISCustom.css';
 
 export function Layout({ children }) {
   return (

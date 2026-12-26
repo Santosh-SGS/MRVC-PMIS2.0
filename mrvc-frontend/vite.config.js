@@ -3,5 +3,5 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [reactRouter()],
-  server: { port: 3000 },
+  server: { port: 5173 },
 });

@@ -66,11 +66,11 @@ export default function Login({ onLogin }) {
       setLoading(false);
       if (user) {
         onLogin(user, remember);
-        navigate('/dashboard');
+        navigate('/');
       } else {
         setError('Invalid username or password.');
       }
-    }, Math.max(0, 1200 - (Date.now() - start)));
+    }, Math.max(0, 400 - (Date.now() - start)));
   };
 
   return (
@@ -94,25 +94,27 @@ export default function Login({ onLogin }) {
           <h2>Sign in</h2>
           {error && <div className="login-error">{error}</div>}
           <form id="loginForm" onSubmit={handleSubmit} noValidate>
-            <label>Username:</label>
             <div className="form-fields">
               <input
+                id="login_username"
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="Enter Username"
+                placeholder=" "
                 autoComplete="username"
               />
+              <label htmlFor="login_username">Username</label>
             </div>
-            <label>Password:</label>
             <div className="form-fields">
               <input
+                id="login_password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
+                placeholder=" "
                 autoComplete="current-password"
               />
+              <label htmlFor="login_password">Password</label>
             </div>
             <div className="form-fields-checkbox">
               <input

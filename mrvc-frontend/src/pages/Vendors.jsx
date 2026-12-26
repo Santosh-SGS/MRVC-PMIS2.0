@@ -22,7 +22,7 @@ export default function Vendors() {
     <div className="p-6 space-y-5">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          {l:'Total Vendors',   v:mockVendors.length, bg:'bg-white', tc:'text-gray-800', icon:Users},
+          {l:'Total Vendors',   v:mockVendors.length, bg:'bg-white', tc:'text-[#212121]', icon:Users},
           {l:'Active',          v:mockVendors.filter(v=>v.status==='Active').length, bg:'bg-white', tc:'text-green-700', icon:Users},
           {l:'Under Review',    v:mockVendors.filter(v=>v.status==='Under Review').length, bg:'bg-white', tc:'text-yellow-700', icon:Users},
           {l:'Total Billed (₹L)', v:mockVendors.reduce((s,v)=>s+v.totalBilled,0).toLocaleString('en-IN'), bg:'bg-white', tc:'text-blue-700', icon:Users},
@@ -41,7 +41,7 @@ export default function Vendors() {
         <div className="flex gap-2 flex-wrap">
           {statuses.map(s=>(
             <button key={s} onClick={()=>setFilter(s)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${filter===s?'bg-blue-600 text-white':'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${filter===s?'bg-[#323954] hover:bg-[#08112F] text-white':'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
               {s}
             </button>
           ))}
@@ -62,7 +62,7 @@ export default function Vendors() {
             <div className="flex items-start justify-between mb-3">
               <div>
                 <p className="flex items-center gap-1.5 text-xs font-mono text-blue-600 font-semibold"><Users size={14}/>{v.vendorCode}</p>
-                <h3 className="font-semibold text-gray-800 leading-snug">{v.name}</h3>
+                <h3 className="font-semibold text-[#212121] leading-snug">{v.name}</h3>
                 <p className="text-xs text-gray-500 mt-0.5">{v.category}</p>
               </div>
               <span className={badge[v.status]}>{v.status}</span>

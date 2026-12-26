@@ -24,7 +24,7 @@ export default function Projects() {
       {/* Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { l:'Total Projects', v:mockProjects.length, bg:'bg-white', tc:'text-gray-800', icon:FolderOpen },
+          { l:'Total Projects', v:mockProjects.length, bg:'bg-white', tc:'text-[#212121]', icon:FolderOpen },
           { l:'Active',         v:mockProjects.filter(p=>p.status==='Active').length, bg:'bg-white', tc:'text-green-700', icon:FolderOpen },
           { l:'On Hold',        v:mockProjects.filter(p=>p.status==='On Hold').length, bg:'bg-white', tc:'text-yellow-700', icon:FolderOpen },
           { l:'Completed',      v:mockProjects.filter(p=>p.status==='Completed').length, bg:'bg-white', tc:'text-blue-700', icon:FolderOpen },
@@ -44,7 +44,7 @@ export default function Projects() {
         <div className="flex gap-2 flex-wrap">
           {statuses.map(s=>(
             <button key={s} onClick={()=>setFilter(s)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${filter===s?'bg-blue-600 text-white':'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${filter===s?'bg-[#323954] hover:bg-[#08112F] text-white':'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
               {s}
             </button>
           ))}
@@ -66,7 +66,7 @@ export default function Projects() {
             <div className="flex items-start justify-between mb-3">
               <div>
                 <p className="flex items-center gap-1.5 text-xs font-mono text-blue-600 font-semibold"><FolderOpen size={14}/>{p.code}</p>
-                <h3 className="font-semibold text-gray-800 mt-0.5 leading-snug">{p.name}</h3>
+                <h3 className="font-semibold text-[#212121] mt-0.5 leading-snug">{p.name}</h3>
               </div>
               <span className={statusColors[p.status]}>{p.status}</span>
             </div>
@@ -86,7 +86,7 @@ export default function Projects() {
             <div className="grid grid-cols-2 gap-2 mb-3">
               <div className="bg-gray-50 rounded-lg p-2">
                 <p className="text-xs text-gray-500">Budget</p>
-                <p className="text-sm font-bold text-gray-800">₹{p.budget} L</p>
+                <p className="text-sm font-bold text-[#212121]">₹{p.budget} L</p>
               </div>
               <div className="bg-gray-50 rounded-lg p-2">
                 <p className="text-xs text-gray-500">Spent</p>
@@ -110,7 +110,7 @@ export default function Projects() {
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-mono text-blue-600 font-semibold">{selected.code}</p>
-                <h2 className="text-xl font-bold text-gray-800">{selected.name}</h2>
+                <h2 className="text-xl font-bold text-[#212121]">{selected.name}</h2>
               </div>
               <button onClick={()=>setSelected(null)} className="text-gray-400 hover:text-gray-700 text-2xl">&times;</button>
             </div>
@@ -123,7 +123,7 @@ export default function Projects() {
               ].map(f=>(
                 <div key={f.l} className="bg-gray-50 rounded-lg p-3">
                   <p className="text-xs text-gray-500">{f.l}</p>
-                  <p className="text-sm font-semibold text-gray-800 mt-0.5">{f.v}</p>
+                  <p className="text-sm font-semibold text-[#212121] mt-0.5">{f.v}</p>
                 </div>
               ))}
             </div>

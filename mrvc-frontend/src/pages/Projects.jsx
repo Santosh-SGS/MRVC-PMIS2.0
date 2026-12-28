@@ -24,17 +24,17 @@ export default function Projects() {
       {/* Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { l:'Total Projects', v:mockProjects.length, bg:'bg-white', tc:'text-[#212121]', icon:FolderOpen },
-          { l:'Active',         v:mockProjects.filter(p=>p.status==='Active').length, bg:'bg-white', tc:'text-green-700', icon:FolderOpen },
-          { l:'On Hold',        v:mockProjects.filter(p=>p.status==='On Hold').length, bg:'bg-white', tc:'text-yellow-700', icon:FolderOpen },
-          { l:'Completed',      v:mockProjects.filter(p=>p.status==='Completed').length, bg:'bg-white', tc:'text-blue-700', icon:FolderOpen },
+          { l:'Total Projects', v:mockProjects.length, bg:'bg-[#00308F]', lc:'text-white/85', tc:'text-white', icon:FolderOpen },
+          { l:'Active',         v:mockProjects.filter(p=>p.status==='Active').length, bg:'bg-[#dff2fe]', lc:'text-[#212121]/75', tc:'text-[#212121]', icon:FolderOpen },
+          { l:'On Hold',        v:mockProjects.filter(p=>p.status==='On Hold').length, bg:'bg-[#dcfce7]', lc:'text-[#212121]/75', tc:'text-[#212121]', icon:FolderOpen },
+          { l:'Completed',      v:mockProjects.filter(p=>p.status==='Completed').length, bg:'bg-[#ffe4e6]', lc:'text-[#212121]/75', tc:'text-[#212121]', icon:FolderOpen },
         ].map(c=>(
-          <div key={c.l} className={`${c.bg} rounded-xl p-4 border border-gray-100 shadow-sm`}>
+          <div key={c.l} className={`${c.bg} rounded-2xl p-4 border-2 border-white shadow-sm`}>
             <div className="flex items-center justify-between">
-              <p className="text-xs text-gray-500">{c.l}</p>
+              <p className={`text-xs font-medium ${c.lc}`}>{c.l}</p>
               <c.icon size={18} className={c.tc}/>
             </div>
-            <p className={`text-3xl font-bold ${c.tc}`}>{c.v}</p>
+            <p className={`text-3xl font-bold mt-1 ${c.tc}`}>{c.v}</p>
           </div>
         ))}
       </div>

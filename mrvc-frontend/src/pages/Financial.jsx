@@ -21,17 +21,17 @@ export default function Financial() {
       {/* KPIs */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          {l:'Total Payments', v:`₹${(totalDebit/10000000).toFixed(2)} Cr`,  bg:'bg-white', tc:'text-red-700', icon:TrendingUp},
-          {l:'Total Receipts', v:`₹${(totalCredit/10000000).toFixed(2)} Cr`, bg:'bg-white', tc:'text-green-700', icon:TrendingUp},
-          {l:'Net Position',   v:`₹${(netPosition/10000000).toFixed(2)} Cr`, bg:'bg-white', tc:'text-blue-700', icon:TrendingUp},
-          {l:'Transactions',   v:mockTransactions.length,                     bg:'bg-white', tc:'text-purple-700', icon:TrendingUp},
+          {l:'Total Payments', v:`₹${(totalDebit/10000000).toFixed(2)} Cr`,  bg:'bg-[#00308F]', lc:'text-white/85', tc:'text-white', icon:TrendingUp},
+          {l:'Total Receipts', v:`₹${(totalCredit/10000000).toFixed(2)} Cr`, bg:'bg-[#dff2fe]', lc:'text-[#212121]/75', tc:'text-[#212121]', icon:TrendingUp},
+          {l:'Net Position',   v:`₹${(netPosition/10000000).toFixed(2)} Cr`, bg:'bg-[#dcfce7]', lc:'text-[#212121]/75', tc:'text-[#212121]', icon:TrendingUp},
+          {l:'Transactions',   v:mockTransactions.length,                     bg:'bg-[#ffe4e6]', lc:'text-[#212121]/75', tc:'text-[#212121]', icon:TrendingUp},
         ].map(c=>(
-          <div key={c.l} className={`${c.bg} rounded-xl p-4 border border-gray-100 shadow-sm`}>
+          <div key={c.l} className={`${c.bg} rounded-2xl p-4 border-2 border-white shadow-sm`}>
             <div className="flex items-center justify-between">
-              <p className="text-xs text-gray-500">{c.l}</p>
+              <p className={`text-xs font-medium ${c.lc}`}>{c.l}</p>
               <c.icon size={18} className={c.tc}/>
             </div>
-            <p className={`text-2xl font-bold ${c.tc}`}>{c.v}</p>
+            <p className={`text-2xl font-bold mt-1 ${c.tc}`}>{c.v}</p>
           </div>
         ))}
       </div>

@@ -69,15 +69,24 @@ export default function Documents() {
   return (
     <div className="p-6 space-y-6">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {stats.map((s) => (
-          <div key={s.label} className="stat-card">
-            <div className="flex items-center justify-between">
-              <p className="text-xs text-gray-500">{s.label}</p>
-              <s.icon size={18} className={s.color} />
+        {stats.map((s, idx) => {
+          const cardPalettes = [
+            { bg: 'bg-[#00308F]', lc: 'text-white/85', tc: 'text-white' },
+            { bg: 'bg-[#dff2fe]', lc: 'text-[#212121]/75', tc: 'text-[#212121]' },
+            { bg: 'bg-[#dcfce7]', lc: 'text-[#212121]/75', tc: 'text-[#212121]' },
+            { bg: 'bg-[#ffe4e6]', lc: 'text-[#212121]/75', tc: 'text-[#212121]' },
+          ];
+          const p = cardPalettes[idx % cardPalettes.length];
+          return (
+            <div key={s.label} className={`${p.bg} rounded-2xl p-4 border-2 border-white shadow-sm flex flex-col gap-1.5`}>
+              <div className="flex items-center justify-between">
+                <p className={`text-xs font-medium ${p.lc}`}>{s.label}</p>
+                <s.icon size={18} className={p.tc} />
+              </div>
+              <p className={`text-2xl font-bold ${p.tc}`}>{s.value}</p>
             </div>
-            <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <div className="card">

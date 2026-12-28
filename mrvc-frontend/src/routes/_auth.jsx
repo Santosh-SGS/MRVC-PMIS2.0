@@ -5,7 +5,7 @@ import Topbar from '../components/layout/Topbar.jsx';
 import Breadcrumb from '../components/layout/Breadcrumb.jsx';
 import AccountModal from '../components/layout/AccountModal.jsx';
 import { ALL_MODULES } from '../data/users.js';
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export function clientLoader() {
   let user = null;
@@ -104,53 +104,28 @@ export default function SignedInLayout({ loaderData }) {
                 </div>
               </div>
 
-              <ul className="mt-3 flex flex-wrap items-center gap-y-1.5">
-                {(() => {
-                  const activeIndex = moduleIntro.capabilities.findIndex((c) => {
-                    const slug = c.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
-                    return activeCapability === slug || activeCapability === c;
-                  });
+              <ul className="mt-3 flex flex-wrap items-center gap-2">
+                {moduleIntro.capabilities.map((capability) => {
+                  const capabilitySlug = capability
+                    .replace(/[^a-zA-Z0-9]+/g, '_')
+                    .replace(/^_|_$/g, '');
+                  const active = activeCapability === capabilitySlug || activeCapability === capability;
 
-                  return moduleIntro.capabilities.map((capability, index) => {
-                    const capabilitySlug = capability
-                      .replace(/[^a-zA-Z0-9]+/g, '_')
-                      .replace(/^_|_$/g, '');
-                    const isFirst = index === 0;
-                    const isChecked = activeIndex === -1 ? isFirst : index <= activeIndex;
-                    const isCurrent = activeIndex === -1 ? isFirst : index === activeIndex;
-
-                    return (
-                      <li key={capability} className={isFirst ? '' : '-ml-[7px]'}>
-                        <Link
-                          to={`?capability=${encodeURIComponent(capabilitySlug)}`}
-                          style={{
-                            clipPath: isFirst
-                              ? 'polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)'
-                              : 'polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%)',
-                          }}
-                          className={`inline-flex items-center gap-1.5 py-1 text-[11px] font-medium text-white transition-colors whitespace-nowrap ${
-                            isFirst ? 'pl-3 pr-4 rounded-l' : 'pl-5 pr-4'
-                          } ${
-                            isCurrent
-                              ? 'bg-[#08112F]'
-                              : 'bg-[#323954] hover:bg-[#08112F]'
-                          }`}
-                        >
-                          <span
-                            className={`flex h-4 w-4 items-center justify-center rounded-full flex-shrink-0 ${
-                              isChecked
-                                ? 'bg-[#3ee0a3] text-white'
-                                : 'bg-white/25 text-white/70'
-                            }`}
-                          >
-                            <Check size={10} strokeWidth={3} aria-hidden="true" />
-                          </span>
-                          <span>{capability}</span>
-                        </Link>
-                      </li>
-                    );
-                  });
-                })()}
+                  return (
+                    <li key={capability}>
+                      <Link
+                        to={`?capability=${encodeURIComponent(capabilitySlug)}`}
+                        className={`inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                          active
+                            ? 'bg-[#323954] hover:bg-[#08112F] text-white border-[#323954]'
+                            : 'bg-white text-[#323954] border-gray-200 hover:bg-[#08112F] hover:text-white hover:border-[#08112F]'
+                        }`}
+                      >
+                        {capability}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           )}

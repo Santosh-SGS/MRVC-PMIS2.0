@@ -37,17 +37,17 @@ export default function EBilling() {
       {/* Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          {l:'Total Bills',      v:mockBills.length,                                                                      bg:'bg-white', tc:'text-[#212121]', icon:FileText},
-          {l:'Pending Action',   v:mockBills.filter(b=>['Submitted','Under Verification'].includes(b.status)).length,    bg:'bg-white', tc:'text-orange-600', icon:FileText},
-          {l:'Approved',         v:mockBills.filter(b=>b.status==='Approved').length,                                    bg:'bg-white', tc:'text-green-700', icon:FileText},
-          {l:'Paid',             v:mockBills.filter(b=>b.status==='Paid').length,                                        bg:'bg-white', tc:'text-blue-700', icon:FileText},
+          {l:'Total Bills',      v:mockBills.length,                                                                      bg:'bg-[#00308F]', lc:'text-white/85', tc:'text-white', icon:FileText},
+          {l:'Pending Action',   v:mockBills.filter(b=>['Submitted','Under Verification'].includes(b.status)).length,    bg:'bg-[#dff2fe]', lc:'text-[#212121]/75', tc:'text-[#212121]', icon:FileText},
+          {l:'Approved',         v:mockBills.filter(b=>b.status==='Approved').length,                                    bg:'bg-[#dcfce7]', lc:'text-[#212121]/75', tc:'text-[#212121]', icon:FileText},
+          {l:'Paid',             v:mockBills.filter(b=>b.status==='Paid').length,                                        bg:'bg-[#ffe4e6]', lc:'text-[#212121]/75', tc:'text-[#212121]', icon:FileText},
         ].map(c=>(
-          <div key={c.l} className={`${c.bg} rounded-xl p-4 border border-gray-100 shadow-sm`}>
+          <div key={c.l} className={`${c.bg} rounded-2xl p-4 border-2 border-white shadow-sm`}>
             <div className="flex items-center justify-between">
-              <p className="text-xs text-gray-500">{c.l}</p>
+              <p className={`text-xs font-medium ${c.lc}`}>{c.l}</p>
               <c.icon size={18} className={c.tc}/>
             </div>
-            <p className={`text-3xl font-bold ${c.tc}`}>{c.v}</p>
+            <p className={`text-3xl font-bold mt-1 ${c.tc}`}>{c.v}</p>
           </div>
         ))}
       </div>

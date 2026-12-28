@@ -7,17 +7,17 @@ export default function Administration() {
     <div className="p-6 space-y-6">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { l: 'Users', v: USERS.length, icon: Users, tc: 'text-blue-700' },
-          { l: 'Roles', v: new Set(USERS.map((u) => u.role)).size, icon: ShieldCheck, tc: 'text-green-700' },
-          { l: 'Modules', v: 9, icon: Settings2, tc: 'text-purple-700' },
-          { l: 'Access Policy', v: 'RBAC', icon: KeyRound, tc: 'text-orange-700' },
+          { l: 'Users', v: USERS.length, bg: 'bg-[#00308F]', lc: 'text-white/85', tc: 'text-white', icon: Users },
+          { l: 'Roles', v: new Set(USERS.map((u) => u.role)).size, bg: 'bg-[#dff2fe]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: ShieldCheck },
+          { l: 'Modules', v: 9, bg: 'bg-[#dcfce7]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: Settings2 },
+          { l: 'Access Policy', v: 'RBAC', bg: 'bg-[#ffe4e6]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: KeyRound },
         ].map((c) => (
-          <div key={c.l} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+          <div key={c.l} className={`${c.bg} rounded-2xl p-4 border-2 border-white shadow-sm`}>
             <div className="flex items-center justify-between">
-              <p className="text-xs text-gray-500">{c.l}</p>
+              <p className={`text-xs font-medium ${c.lc}`}>{c.l}</p>
               <c.icon size={18} className={c.tc} />
             </div>
-            <p className={`text-2xl font-bold ${c.tc}`}>{c.v}</p>
+            <p className={`text-2xl font-bold mt-1 ${c.tc}`}>{c.v}</p>
           </div>
         ))}
       </div>

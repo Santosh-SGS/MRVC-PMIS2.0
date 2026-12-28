@@ -476,6 +476,10 @@ export default function Dashboard({ onNavigate, minimal = false }) {
       value: mockProjects.length,
       sub: `${activeProjects} active`,
       icon: FolderKanban,
+      bg: 'bg-[#00308F]',
+      lc: 'text-white/85',
+      tc: 'text-white',
+      sc: 'text-white/75',
       route: 'projects',
     },
     {
@@ -483,6 +487,10 @@ export default function Dashboard({ onNavigate, minimal = false }) {
       value: mockContracts.length,
       sub: 'Agreements & variation orders',
       icon: Handshake,
+      bg: 'bg-[#dff2fe]',
+      lc: 'text-[#212121]/75',
+      tc: 'text-[#212121]',
+      sc: 'text-[#212121]/65',
       route: 'contracts',
     },
     {
@@ -490,6 +498,10 @@ export default function Dashboard({ onNavigate, minimal = false }) {
       value: mockBills.length,
       sub: `${pendingBills} pending approval`,
       icon: ReceiptIndianRupee,
+      bg: 'bg-[#dcfce7]',
+      lc: 'text-[#212121]/75',
+      tc: 'text-[#212121]',
+      sc: 'text-[#212121]/65',
       route: 'billing',
     },
     {
@@ -497,6 +509,10 @@ export default function Dashboard({ onNavigate, minimal = false }) {
       value: mockBudgetHeads.length,
       sub: `${mockVendors.length} registered vendors`,
       icon: Landmark,
+      bg: 'bg-[#ffe4e6]',
+      lc: 'text-[#212121]/75',
+      tc: 'text-[#212121]',
+      sc: 'text-[#212121]/65',
       route: 'financial',
     },
   ];
@@ -527,14 +543,14 @@ export default function Dashboard({ onNavigate, minimal = false }) {
             <button
               key={kpi.label}
               onClick={() => onNavigate?.(kpi.route)}
-              className="group bg-white rounded-xl p-4 border border-gray-100 shadow-sm hover:shadow-md transition-all text-left flex items-center justify-between gap-3"
+              className={`group ${kpi.bg} rounded-2xl p-4 border-2 border-white shadow-sm hover:shadow-md transition-all text-left flex items-center justify-between gap-3`}
             >
               <div>
-                <p className="text-xs font-medium text-gray-500">{kpi.label}</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">{kpi.value}</p>
-                <p className="text-[11px] text-gray-400 mt-0.5">{kpi.sub}</p>
+                <p className={`text-xs font-medium ${kpi.lc}`}>{kpi.label}</p>
+                <p className={`text-2xl font-bold mt-1 ${kpi.tc}`}>{kpi.value}</p>
+                <p className={`text-[11px] mt-0.5 ${kpi.sc}`}>{kpi.sub}</p>
               </div>
-              <span className="w-11 h-11 flex items-center justify-center flex-shrink-0 text-[#323954] group-hover:text-[#08112F] transition-colors">
+              <span className={`w-11 h-11 flex items-center justify-center flex-shrink-0 ${kpi.tc}`}>
                 <Icon size={28} />
               </span>
             </button>

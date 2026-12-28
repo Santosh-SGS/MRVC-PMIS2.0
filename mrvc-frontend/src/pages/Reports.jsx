@@ -279,17 +279,17 @@ export default function Reports() {
         <>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { l: 'Total Projects', v: mockProjects.length, bg: 'bg-white', tc: 'text-blue-700', icon: BarChart3 },
-              { l: 'Bills This Month', v: mockBills.length, bg: 'bg-white', tc: 'text-green-700', icon: BarChart3 },
-              { l: 'Budget Heads', v: mockBudgetHeads.length, bg: 'bg-white', tc: 'text-purple-700', icon: BarChart3 },
-              { l: 'Avg Utilization', v: `${avgUtil}%`, bg: 'bg-white', tc: 'text-orange-700', icon: BarChart3 },
+              { l: 'Total Projects', v: mockProjects.length, bg: 'bg-[#00308F]', lc: 'text-white/85', tc: 'text-white', icon: BarChart3 },
+              { l: 'Bills This Month', v: mockBills.length, bg: 'bg-[#dff2fe]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: BarChart3 },
+              { l: 'Budget Heads', v: mockBudgetHeads.length, bg: 'bg-[#dcfce7]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: BarChart3 },
+              { l: 'Avg Utilization', v: `${avgUtil}%`, bg: 'bg-[#ffe4e6]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: BarChart3 },
             ].map((c) => (
-              <div key={c.l} className={`${c.bg} rounded-xl p-4 border border-gray-100 shadow-sm`}>
+              <div key={c.l} className={`${c.bg} rounded-2xl p-4 border-2 border-white shadow-sm`}>
                 <div className="flex items-center justify-between">
-                  <p className="text-xs text-gray-500">{c.l}</p>
+                  <p className={`text-xs font-medium ${c.lc}`}>{c.l}</p>
                   <c.icon size={18} className={c.tc} />
                 </div>
-                <p className={`text-2xl font-bold ${c.tc}`}>{c.v}</p>
+                <p className={`text-2xl font-bold mt-1 ${c.tc}`}>{c.v}</p>
               </div>
             ))}
           </div>

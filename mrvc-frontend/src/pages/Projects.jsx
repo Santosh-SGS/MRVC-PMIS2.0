@@ -1,15 +1,240 @@
 import React, { useState } from 'react';
-import { Plus, Search, Eye, Calendar, Building2, FolderOpen } from 'lucide-react';
-import { mockProjects } from '../data/mockData.js';
+import { useSearchParams } from 'react-router';
+import {
+  Plus, Search, Eye, Calendar, Building2, FolderOpen,
+  FileSignature, BarChart2, IdCard, FileCheck2
+} from 'lucide-react';
+import { mockProjects, mockContracts, mockBills, mockVendors } from '../data/mockData.js';
 
 const statusColors = {
   Active: 'badge-green', 'On Hold': 'badge-yellow', Completed: 'badge-blue', Tendered: 'badge-gray'
 };
 
 export default function Projects() {
+  const [searchParams] = useSearchParams();
+  const activeTab = searchParams.get('capability') || 'Projects_Works';
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('All');
   const [selected, setSelected] = useState(null);
+
+  if (activeTab === 'Contract_Position') {
+    const activeContracts = mockContracts.filter((c) => c.status === 'Active').length;
+    const totalValue = mockContracts.reduce((sum, c) => sum + (c.contractValue || 0), 0);
+    return (
+      <div className="p-6 space-y-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { l: 'Total Contracts', v: mockContracts.length, bg: 'bg-[#00308F]', lc: 'text-white/85', tc: 'text-white', icon: FileSignature },
+            { l: 'Active Contracts', v: activeContracts, bg: 'bg-[#dff2fe]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: FileSignature },
+            { l: 'Completed', v: mockContracts.filter((c) => c.status === 'Completed').length, bg: 'bg-[#dcfce7]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: FileSignature },
+            { l: 'Contract Value (₹L)', v: totalValue.toLocaleString('en-IN'), bg: 'bg-[#ffe4e6]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: FileSignature },
+          ].map((c) => (
+            <div key={c.l} className={`${c.bg} rounded-2xl p-4 border-2 border-white shadow-sm`}>
+              <div className="flex items-center justify-between">
+                <p className={`text-xs font-medium ${c.lc}`}>{c.l}</p>
+                <c.icon size={18} className={c.tc} />
+              </div>
+              <p className={`text-2xl font-bold mt-1 ${c.tc}`}>{c.v}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="card p-0 overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-gray-100 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[#212121]">Contract Position Register</h3>
+            <span className="text-xs text-gray-500">{mockContracts.length} records</span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs text-left">
+              <thead className="bg-gray-50 text-gray-600">
+                <tr>
+                  <th className="px-4 py-2.5 font-semibold">Contract No</th>
+                  <th className="px-4 py-2.5 font-semibold">Work / Title</th>
+                  <th className="px-4 py-2.5 font-semibold">Contractor</th>
+                  <th className="px-4 py-2.5 font-semibold text-right">Value (₹L)</th>
+                  <th className="px-4 py-2.5 font-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mockContracts.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="px-4 py-8 text-center text-gray-500">No contracts available.</td>
+                  </tr>
+                ) : (
+                  mockContracts.map((c) => (
+                    <tr key={c.id} className="border-t border-gray-100 hover:bg-gray-50/70">
+                      <td className="px-4 py-2.5 font-mono font-semibold text-[#084192]">{c.code || c.id}</td>
+                      <td className="px-4 py-2.5 font-medium text-[#212121]">{c.title || c.name}</td>
+                      <td className="px-4 py-2.5 text-gray-600">{c.contractor}</td>
+                      <td className="px-4 py-2.5 text-right font-semibold text-[#212121]">{(c.contractValue || 0).toLocaleString('en-IN')}</td>
+                      <td className="px-4 py-2.5">{c.status}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeTab === 'BOQ_eBilling_Analytics') {
+    const paidBills = mockBills.filter((b) => b.status === 'Paid').length;
+    const pendingBills = mockBills.filter((b) => ['Submitted', 'Under Verification'].includes(b.status)).length;
+    return (
+      <div className="p-6 space-y-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { l: 'Total BOQ / Bills', v: mockBills.length, bg: 'bg-[#00308F]', lc: 'text-white/85', tc: 'text-white', icon: BarChart2 },
+            { l: 'Pending Verification', v: pendingBills, bg: 'bg-[#dff2fe]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: BarChart2 },
+            { l: 'Approved', v: mockBills.filter((b) => b.status === 'Approved').length, bg: 'bg-[#dcfce7]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: BarChart2 },
+            { l: 'Paid', v: paidBills, bg: 'bg-[#ffe4e6]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: BarChart2 },
+          ].map((c) => (
+            <div key={c.l} className={`${c.bg} rounded-2xl p-4 border-2 border-white shadow-sm`}>
+              <div className="flex items-center justify-between">
+                <p className={`text-xs font-medium ${c.lc}`}>{c.l}</p>
+                <c.icon size={18} className={c.tc} />
+              </div>
+              <p className={`text-2xl font-bold mt-1 ${c.tc}`}>{c.v}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="card p-0 overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-gray-100 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[#212121]">BOQ / eBilling Analytics</h3>
+            <span className="text-xs text-gray-500">{mockBills.length} bills</span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs text-left">
+              <thead className="bg-gray-50 text-gray-600">
+                <tr>
+                  <th className="px-4 py-2.5 font-semibold">Bill No</th>
+                  <th className="px-4 py-2.5 font-semibold">Project</th>
+                  <th className="px-4 py-2.5 font-semibold">Contractor</th>
+                  <th className="px-4 py-2.5 font-semibold text-right">Amount</th>
+                  <th className="px-4 py-2.5 font-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mockBills.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="px-4 py-8 text-center text-gray-500">No BOQ / eBilling records available.</td>
+                  </tr>
+                ) : (
+                  mockBills.map((b) => (
+                    <tr key={b.id} className="border-t border-gray-100 hover:bg-gray-50/70">
+                      <td className="px-4 py-2.5 font-mono font-semibold text-[#084192]">{b.billNo || b.id}</td>
+                      <td className="px-4 py-2.5 font-medium text-[#212121]">{b.project}</td>
+                      <td className="px-4 py-2.5 text-gray-600">{b.contractor}</td>
+                      <td className="px-4 py-2.5 text-right font-semibold text-[#212121]">{b.amount}</td>
+                      <td className="px-4 py-2.5">{b.status}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeTab === 'Contractor_Performance') {
+    const activeVendors = mockVendors.filter((v) => v.status === 'Active').length;
+    const totalBilled = mockVendors.reduce((sum, v) => sum + (v.totalBilled || 0), 0);
+    return (
+      <div className="p-6 space-y-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { l: 'Total Contractors', v: mockVendors.length, bg: 'bg-[#00308F]', lc: 'text-white/85', tc: 'text-white', icon: IdCard },
+            { l: 'Active', v: activeVendors, bg: 'bg-[#dff2fe]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: IdCard },
+            { l: 'Under Review', v: mockVendors.filter((v) => v.status === 'Under Review').length, bg: 'bg-[#dcfce7]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: IdCard },
+            { l: 'Total Billed (₹L)', v: totalBilled.toLocaleString('en-IN'), bg: 'bg-[#ffe4e6]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: IdCard },
+          ].map((c) => (
+            <div key={c.l} className={`${c.bg} rounded-2xl p-4 border-2 border-white shadow-sm`}>
+              <div className="flex items-center justify-between">
+                <p className={`text-xs font-medium ${c.lc}`}>{c.l}</p>
+                <c.icon size={18} className={c.tc} />
+              </div>
+              <p className={`text-2xl font-bold mt-1 ${c.tc}`}>{c.v}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="card p-0 overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-gray-100 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[#212121]">Contractor Performance</h3>
+            <span className="text-xs text-gray-500">{mockVendors.length} contractors</span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs text-left">
+              <thead className="bg-gray-50 text-gray-600">
+                <tr>
+                  <th className="px-4 py-2.5 font-semibold">Contractor</th>
+                  <th className="px-4 py-2.5 font-semibold">Category</th>
+                  <th className="px-4 py-2.5 font-semibold">Rating</th>
+                  <th className="px-4 py-2.5 font-semibold text-right">Total Billed (₹L)</th>
+                  <th className="px-4 py-2.5 font-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mockVendors.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="px-4 py-8 text-center text-gray-500">No contractor performance records available.</td>
+                  </tr>
+                ) : (
+                  mockVendors.map((v) => (
+                    <tr key={v.id} className="border-t border-gray-100 hover:bg-gray-50/70">
+                      <td className="px-4 py-2.5 font-medium text-[#212121]">{v.name}</td>
+                      <td className="px-4 py-2.5 text-gray-600">{v.category || '-'}</td>
+                      <td className="px-4 py-2.5 text-gray-700">{v.rating ?? '-'}</td>
+                      <td className="px-4 py-2.5 text-right font-semibold text-[#212121]">{(v.totalBilled || 0).toLocaleString('en-IN')}</td>
+                      <td className="px-4 py-2.5">{v.status}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeTab === 'Variation_Orders') {
+    return (
+      <div className="p-6 space-y-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { l: 'Total Variations', v: 0, bg: 'bg-[#00308F]', lc: 'text-white/85', tc: 'text-white', icon: FileCheck2 },
+            { l: 'Pending Approval', v: 0, bg: 'bg-[#dff2fe]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: FileCheck2 },
+            { l: 'Approved', v: 0, bg: 'bg-[#dcfce7]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: FileCheck2 },
+            { l: 'Net Impact (₹L)', v: '0', bg: 'bg-[#ffe4e6]', lc: 'text-[#212121]/75', tc: 'text-[#212121]', icon: FileCheck2 },
+          ].map((c) => (
+            <div key={c.l} className={`${c.bg} rounded-2xl p-4 border-2 border-white shadow-sm`}>
+              <div className="flex items-center justify-between">
+                <p className={`text-xs font-medium ${c.lc}`}>{c.l}</p>
+                <c.icon size={18} className={c.tc} />
+              </div>
+              <p className={`text-2xl font-bold mt-1 ${c.tc}`}>{c.v}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="card p-0 overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-gray-100 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[#212121]">Variation Orders</h3>
+            <span className="text-xs text-gray-500">0 records</span>
+          </div>
+          <div className="px-4 py-8 text-center text-xs text-gray-500">
+            No variation orders recorded yet.
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const statuses = ['All','Active','On Hold','Completed','Tendered'];
   const filtered = mockProjects.filter(p =>

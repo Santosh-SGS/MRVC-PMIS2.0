@@ -105,19 +105,21 @@ export default function SignedInLayout({ loaderData }) {
               </div>
 
               <ul className="mt-3 flex flex-wrap items-center gap-2">
-                {moduleIntro.capabilities.map((capability) => {
+                {moduleIntro.capabilities.map((capability, index) => {
                   const capabilitySlug = capability
                     .replace(/[^a-zA-Z0-9]+/g, '_')
                     .replace(/^_|_$/g, '');
-                  const active = activeCapability === capabilitySlug || activeCapability === capability;
+                  const active = activeCapability
+                    ? activeCapability === capabilitySlug || activeCapability === capability
+                    : index === 0;
 
                   return (
                     <li key={capability}>
                       <Link
                         to={`?capability=${encodeURIComponent(capabilitySlug)}`}
-                        className={`inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                        className={`inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                           active
-                            ? 'bg-[#323954] hover:bg-[#08112F] text-white border-[#323954]'
+                            ? 'bg-[#08112F] text-white border-[#08112F]'
                             : 'bg-white text-[#323954] border-gray-200 hover:bg-[#08112F] hover:text-white hover:border-[#08112F]'
                         }`}
                       >

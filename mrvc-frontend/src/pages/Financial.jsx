@@ -1,10 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router';
 import { mockTransactions, mockBudgetHeads } from '../data/mockData.js';
 import { TrendingUp } from 'lucide-react';
 
+const capabilityTabMap = {
+  Budget_head_master: 'budget',
+  Sanction_utilization_tracking: 'budget',
+  Voucher_management: 'ledger',
+  Receipts_payments: 'ledger',
+  Ledger_views: 'ledger',
+  Financial_year_closing: 'closing',
+  Payment_Receipt_Ledger: 'ledger',
+  Advances_Imprest_Register: 'ledger',
+  General_Ledger: 'ledger',
+};
+
 export default function Financial() {
-  const [tab, setTab]     = useState('ledger');
+  const [searchParams] = useSearchParams();
+  const capability = searchParams.get('capability');
+  const [tab, setTab] = useState(() => capabilityTabMap[capability] || 'budget');
   const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    if (capability && capabilityTabMap[capability]) {
+      setTab(capabilityTabMap[capability]);
+    }
+  }, [capability]);
 
   const totalDebit  = mockTransactions.reduce((s,t)=>s+t.debit, 0);
   const totalCredit = mockTransactions.reduce((s,t)=>s+t.credit,0);
@@ -38,9 +59,20 @@ export default function Financial() {
 
       {/* Tabs */}
       <div className="flex gap-2 border-b border-gray-200">
-        {[{k:'ledger',v:'Transaction Ledger'},{k:'budget',v:'Budget Heads'}].map(t=>(
-          <button key={t.k} onClick={()=>setTab(t.k)}
-            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${tab===t.k?'border-blue-600 text-blue-600':'border-transparent text-gray-500 hover:text-gray-700'}`}>
+        {[
+          { k: 'budget', v: 'Budget Heads' },
+          { k: 'ledger', v: 'Transaction Ledger' },
+          { k: 'closing', v: 'Financial Year Closing' },
+        ].map((t) => (
+          <button
+            key={t.k}
+            onClick={() => setTab(t.k)}
+            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+              tab === t.k
+                ? 'border-[#08112F] text-[#08112F]'
+                : 'border-transparent text-gray-500 hover:text-gray-700'
+            }`}
+          >
             {t.v}
           </button>
         ))}
@@ -131,6 +163,30 @@ export default function Financial() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      )}
+
+      {/* Financial Year Closing */}
+      {tab === 'closing' && (
+        <div className="card space-y-3">
+          <h3 className="text-sm font-bold text-[#212121]">Financial Year Closing</h3>
+          <p className="text-xs text-gray-500">
+            Review unclosed vouchers, ledger reconciliations, and budget head balances before closing the financial year.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div className="bg-gray-50 rounded-xl p-4">
+              <p className="text-xs text-gray-500">Total Vouchers</p>
+              <p className="text-xl font-bold text-[#212121] mt-1">{mockTransactions.length}</p>
+            </div>
+            <div className="bg-gray-50 rounded-xl p-4">
+              <p className="text-xs text-gray-500">Budget Heads</p>
+              <p className="text-xl font-bold text-[#212121] mt-1">{mockBudgetHeads.length}</p>
+            </div>
+            <div className="bg-gray-50 rounded-xl p-4">
+              <p className="text-xs text-gray-500">Net Position</p>
+              <p className="text-xl font-bold text-[#212121] mt-1">₹{(netPosition / 10000000).toFixed(2)} Cr</p>
+            </div>
           </div>
         </div>
       )}

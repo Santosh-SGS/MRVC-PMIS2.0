@@ -1,4 +1,3 @@
-
 package com.mrvc.mrvcbackend.dao;
 
 import java.sql.SQLException;
@@ -12,8 +11,13 @@ public interface LoginDao {
     AuthenticatedUser validateUser(
             String username,
             String password,
-            String single_login_session_id
-    ) throws Exception, SQLException, NoKeyException, NotEnabledTestEnv;
+            String singleLoginSessionId,
+            String systemIpa,
+            String publicIpa
+    ) throws Exception, SQLException,
+             NoKeyException, NotEnabledTestEnv;
 
-    String getSingleLoginSessionId(String userId) throws SQLException;
+    String getSingleLoginSessionId(String userId)
+            throws SQLException;
 }
+
